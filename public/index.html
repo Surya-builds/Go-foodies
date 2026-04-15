@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Go Foodies — God of Foodies. Uchiha-themed food cart with BYOB snacks, Puri Overloaded, Cone Overloaded, and an Akatsuki loyalty stamp collection. Collect 10 stamps for a FREE dish!">
+  <meta name="theme-color" content="#DC143C">
+  <title>Go Foodies — God of Foodies 🍜</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🍜</text></svg>">
+</head>
+
+<body>
+
+  <!-- Background particles (Akatsuki clouds) -->
+  <div class="bg-pattern"></div>
+  <div class="cloud-particle"></div>
+  <div class="cloud-particle"></div>
+  <div class="cloud-particle"></div>
+  <div class="cloud-particle"></div>
+  <div class="cloud-particle"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-content">
+      <a href="#" class="nav-logo">
+        <img src="/assets/logo.jpeg" alt="Go Foodies Logo" id="nav-logo-img">
+        <span class="nav-logo-text">GO <span>FOODIES</span></span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#menu" class="active">Menu</a></li>
+        <li><a href="#offer">Offers</a></li>
+        <li><a href="#loyalty">My Stamps</a></li>
+        <li><a href="/admin" class="btn btn-small btn-primary">Admin</a></li>
+      </ul>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">☰</button>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero" id="hero">
+    <div class="sharingan">
+      <div class="tomoe"></div>
+      <div class="tomoe"></div>
+      <div class="tomoe"></div>
+    </div>
+    <div class="hero-content">
+      <img src="/assets/logo.jpeg" alt="Go Foodies Logo" class="hero-logo" id="hero-logo-img">
+      <h1>GO FOODIES</h1>
+      <p class="subtitle">God of Foodies</p>
+      <p class="tagline">Bring Your Own Bag, fill it with flavor. Uchiha-level snacks with an Akatsuki loyalty quest.
+        Collect all 10 stamps for a <strong class="text-red">FREE dish!</strong></p>
+      <div class="hero-cta">
+        <a href="#menu" class="btn btn-primary">🍜 View Menu</a>
+        <a href="#loyalty" class="btn btn-outline">🔴 Check Stamps</a>
+      </div>
+      <a href="https://www.instagram.com/gofoodies___" target="_blank" class="hero-insta-link">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z" />
+        </svg>
+        @gofoodies
+      </a>
+    </div>
+  </section>
+
+  <!-- Opening Offer -->
+  <section class="section" id="offer">
+    <div class="container">
+      <div class="offer-banner">
+        <div class="offer-badge">🔥 Opening Offer 🔥</div>
+        <h3>Buy 2, Get 1 FREE!</h3>
+        <p class="offer-detail">On <strong>Cone Overloaded</strong> — any flavor!</p>
+        <p class="offer-condition">*Valid on opening week — Saturday & Sunday only. Limited time offer.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu Section -->
+  <section class="section" id="menu">
+    <div class="container">
+      <div class="section-header">
+        <h2>Our <span>Menu</span></h2>
+        <p>Bring your own chip, load it up with fire flavors 🔥</p>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="menu-categories">
+        <!-- Special Combo -->
+        <div class="combo-card fade-up">
+          <div class="offer-badge">🏆 SPECIAL COMBO</div>
+          <div class="combo-price">₹99</div>
+          <p style="color: var(--text-secondary); font-size: 1.1rem;">The Ultimate BYOB Combo</p>
+          <div class="combo-items">
+            <div class="combo-item"><span class="check">✓</span> BYOB Base</div>
+            <div class="combo-item"><span class="check">✓</span> Any Filling</div>
+            <div class="combo-item"><span class="check">✓</span> Extra Cheese</div>
+            <div class="combo-item"><span class="check">✓</span> Unlimited Sauce</div>
+          </div>
+        </div>
+
+        <!-- Build Your Snack (BYOB) -->
+        <div class="menu-category fade-up">
+          <div class="category-header">
+            <div class="category-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19V9a2 2 0 012-2h12a2 2 0 012 2v10" />
+                <path d="M4 19h16" />
+                <path d="M8 7V5a2 2 0 012-2h4a2 2 0 012 2v2" />
+                <rect x="2" y="14" width="20" height="5" rx="1" />
+              </svg></div>
+            <div class="category-info">
+              <h3>Build Your Snack — BYOB</h3>
+              <p>Bring Your Own Bag! Choose your base and filling.</p>
+            </div>
+          </div>
+          <div class="menu-items">
+            <div class="menu-item">
+              <span class="menu-item-name">Creamy Chicken Delight <span
+                  class="menu-item-tag tag-nonveg">Non-Veg</span></span>
+              <span class="menu-item-price">₹79</span>
+            </div>
+            <div class="menu-item">
+              <span class="menu-item-name">Melted Paneer Mix <span class="menu-item-tag tag-veg">Veg</span></span>
+              <span class="menu-item-price">₹79</span>
+            </div>
+            <div class="menu-item">
+              <span class="menu-item-name">Spicy Peri Peri Egg <span class="menu-item-tag tag-egg">Egg</span></span>
+              <span class="menu-item-price">₹69</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Puri Overloaded -->
+        <div class="menu-category fade-up">
+          <div class="category-header">
+            <div class="category-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="10" r="7" />
+                <path d="M12 17v4" />
+                <path d="M8 21h8" />
+                <path d="M9 7c1.5 1 4.5 1 6 0" />
+              </svg></div>
+            <div class="category-info">
+              <h3>Puri Overloaded</h3>
+              <p>Loaded puris topped with sauces, veggies & cheese. Choose your flavor!</p>
+            </div>
+          </div>
+          <div class="menu-items">
+            <div class="menu-item">
+              <span class="menu-item-name">Cheesy Chicken Puri <span
+                  class="menu-item-tag tag-nonveg">Non-Veg</span></span>
+              <span class="menu-item-price">₹59</span>
+            </div>
+            <div class="menu-item">
+              <span class="menu-item-name">Cheesy Paneer Puri <span class="menu-item-tag tag-veg">Veg</span></span>
+              <span class="menu-item-price">₹59</span>
+            </div>
+            <div class="menu-item">
+              <span class="menu-item-name">Cheesy Peri Peri Egg Puri <span
+                  class="menu-item-tag tag-egg">Egg</span></span>
+              <span class="menu-item-price">₹49</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Cone Overloaded -->
+        <div class="menu-category fade-up">
+          <div class="category-header">
+            <div class="category-icon"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M6 4l6 16 6-16" />
+                <path d="M6 4h12" />
+                <line x1="9" y1="4" x2="10" y2="8" />
+                <line x1="15" y1="4" x2="14" y2="8" />
+              </svg></div>
+            <div class="category-info">
+              <h3>Cone Overloaded</h3>
+              <p>Crispy cone packed with fillings & toppings. Choose your flavor!</p>
+            </div>
+          </div>
+          <div class="menu-items">
+            <div class="menu-item">
+              <span class="menu-item-name">Cheesy Chicken Cone <span
+                  class="menu-item-tag tag-nonveg">Non-Veg</span></span>
+              <span class="menu-item-price">₹59</span>
+            </div>
+            <div class="menu-item">
+              <span class="menu-item-name">Cheesy Paneer Cone <span class="menu-item-tag tag-veg">Veg</span></span>
+              <span class="menu-item-price">₹59</span>
+            </div>
+            <div class="menu-item">
+              <span class="menu-item-name">Cheesy Peri Peri Egg Cone <span
+                  class="menu-item-tag tag-egg">Egg</span></span>
+              <span class="menu-item-price">₹49</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Extras -->
+        <div class="menu-category fade-up">
+          <div class="category-header">
+            <div class="category-icon">➕</div>
+            <div class="category-info">
+              <h3>Extras & Add-Ons</h3>
+              <p>Level up your order with these add-ons.</p>
+            </div>
+          </div>
+          <div class="menu-items">
+            <div class="menu-item">
+              <span class="menu-item-name">Chips Pack</span>
+              <span class="menu-item-price">MRP</span>
+            </div>
+            <div class="menu-item">
+              <span class="menu-item-name">Extra Cheese 🧀</span>
+              <span class="menu-item-price">₹20</span>
+            </div>
+            <div class="menu-item">
+              <span class="menu-item-name">Mineral Water 💧</span>
+              <span class="menu-item-price">₹10</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Loyalty Stamps Section -->
+  <section class="section loyalty-section" id="loyalty">
+    <div class="container">
+      <div class="section-header">
+        <h2>Akatsuki <span>Stamp Quest</span></h2>
+        <p>Collect all 10 Akatsuki members to unlock a FREE Cone Overloaded! 🔥</p>
+        <div class="section-divider"></div>
+      </div>
+
+      <div class="loyalty-card fade-up">
+        <h3>Check Your <span class="text-red">Stamps</span></h3>
+        <p>Enter your phone number to see your collection</p>
+
+        <div class="phone-input-group">
+          <input type="tel" id="phoneInput" placeholder="Enter 10-digit phone number" maxlength="10"
+            pattern="[6-9][0-9]{9}">
+          <button class="btn btn-primary" id="checkStampsBtn" onclick="checkStamps()">Check</button>
+        </div>
+
+        <!-- Stamps Grid -->
+        <div class="stamps-grid" id="stampsGrid">
+          <!-- JS will populate -->
+        </div>
+
+        <!-- Reward Message -->
+        <div class="reward-message" id="rewardMessage"></div>
+
+        <div class="validity-notice">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10" />
+            <polyline points="12 6 12 12 16 14" />
+          </svg>
+          Free dish must be redeemed within <strong>7 days</strong> of earning all 10 stamps.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-brand">
+          <h4>GO <span>FOODIES</span></h4>
+          <p>God of Foodies — Your Uchiha-themed food cart. BYOB snacks, overloaded flavors, and an Akatsuki loyalty
+            quest. Join the mission! 🔥</p>
+        </div>
+        <div class="footer-links">
+          <h5>Quick Links</h5>
+          <a href="#menu">Menu</a>
+          <a href="#offer">Offers</a>
+          <a href="#loyalty">My Stamps</a>
+        </div>
+        <div class="footer-links">
+          <h5>Connect</h5>
+          <a href="https://www.instagram.com/gofoodies___">Instagram</a>
+          <a href="https://api.whatsapp.com/send/?phone=9632287476&text&type=phone_number&app_absent=0">WhatsApp</a>
+          <a href="#">Location</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p class="made-by">Made by <a href="https://www.linkedin.com/in/surya-r15/" target="_blank"
+            class="credit-link">Surya</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <script src="/js/app.js"></script>
+</body>
+
+</html>

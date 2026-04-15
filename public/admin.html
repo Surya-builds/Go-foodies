@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Panel — Go Foodies</title>
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚙️</text></svg>">
+</head>
+
+<body>
+
+  <div class="bg-pattern"></div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-content">
+      <a href="/" class="nav-logo">
+        <img src="/assets/logo.jpeg" alt="Go Foodies Logo">
+        <span class="nav-logo-text">GO <span>FOODIES</span> — ADMIN</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="/">← Back to Site</a></li>
+        <li><a href="#" onclick="logout()" class="btn btn-small btn-outline">Logout</a></li>
+      </ul>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle menu">☰</button>
+    </div>
+  </nav>
+
+  <!-- PIN Gate -->
+  <div class="pin-gate" id="pinGate">
+    <div class="pin-card">
+      <h2>🔐 Admin Access</h2>
+      <p>Enter your PIN to continue</p>
+      <div class="pin-inputs" id="pinInputs">
+        <input type="password" maxlength="1" inputmode="numeric" pattern="[0-9]" autofocus>
+        <input type="password" maxlength="1" inputmode="numeric" pattern="[0-9]">
+        <input type="password" maxlength="1" inputmode="numeric" pattern="[0-9]">
+        <input type="password" maxlength="1" inputmode="numeric" pattern="[0-9]">
+      </div>
+      <p class="pin-error" id="pinError">Incorrect PIN. Try again.</p>
+      <button class="btn btn-primary" style="width: 100%;" onclick="verifyPin()">Unlock</button>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <div class="admin-dashboard" id="adminDashboard">
+    <div class="container">
+      <div class="admin-header">
+        <h1>📊 Admin <span>Dashboard</span></h1>
+        <div class="admin-header-actions">
+          <button class="btn btn-outline btn-small" onclick="toggleSettings()">⚙️ Settings</button>
+          <button class="btn btn-outline btn-small" onclick="refreshAll()">🔄 Refresh</button>
+        </div>
+      </div>
+
+      <!-- Settings Panel (hidden by default) -->
+      <div class="settings-panel" id="settingsPanel" style="display:none;">
+        <div class="action-card">
+          <h3>🔑 Change PIN</h3>
+          <div class="form-group">
+            <label>New PIN (4 or 6 digits)</label>
+            <input type="password" id="newPinInput" placeholder="Enter new PIN" maxlength="6" inputmode="numeric">
+          </div>
+          <div class="form-group">
+            <label>Confirm New PIN</label>
+            <input type="password" id="confirmPinInput" placeholder="Confirm new PIN" maxlength="6" inputmode="numeric">
+          </div>
+          <button class="btn btn-primary" style="width: 100%;" onclick="changePin()">Update PIN</button>
+          <div class="result-box" id="pinChangeResult"></div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-card fade-up" style="transition-delay: 0.1s">
+          <div class="stat-number" id="statCustomers">-</div>
+          <div class="stat-label">Total Customers</div>
+        </div>
+        <div class="stat-card fade-up" style="transition-delay: 0.2s">
+          <div class="stat-number" id="statPurchases">-</div>
+          <div class="stat-label">Total Purchases</div>
+        </div>
+        <div class="stat-card fade-up" style="transition-delay: 0.3s">
+          <div class="stat-number" id="statRedemptions">-</div>
+          <div class="stat-label">Dishes Redeemed</div>
+        </div>
+        <div class="stat-card fade-up" style="transition-delay: 0.4s">
+          <div class="stat-number" id="statReady">-</div>
+          <div class="stat-label">Ready to Redeem</div>
+        </div>
+      </div>
+
+      <!-- Action Cards -->
+      <div class="admin-actions">
+        <!-- Add Stamp -->
+        <div class="action-card fade-up" style="transition-delay: 0.5s">
+          <h3>🔴 Add Stamp</h3>
+          <div class="form-group">
+            <label>Customer Phone Number</label>
+            <input type="tel" id="stampPhone" placeholder="10-digit number" maxlength="10">
+          </div>
+          <div class="form-group">
+            <label>Customer Name (optional)</label>
+            <input type="text" id="stampName" placeholder="e.g. Naruto">
+          </div>
+          <button class="btn btn-primary" style="width: 100%;" onclick="addStamp()">Add Stamp</button>
+          <div class="result-box" id="stampResult"></div>
+        </div>
+
+        <!-- Search Customer -->
+        <div class="action-card fade-up" style="transition-delay: 0.6s">
+          <h3>🔍 Search Customer</h3>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" id="searchPhone" placeholder="10-digit number" maxlength="10">
+          </div>
+          <button class="btn btn-outline" style="width: 100%;" onclick="searchCustomer()">Search</button>
+          <div class="result-box" id="searchResult"></div>
+        </div>
+      </div>
+
+      <!-- All Customers Table -->
+      <div class="customers-section fade-up" style="transition-delay: 0.7s">
+        <h3>👥 All Customers</h3>
+        <div class="table-wrapper">
+          <table class="customers-table" id="customersTable">
+            <thead>
+              <tr>
+                <th>Phone</th>
+                <th>Name</th>
+                <th>Stamps</th>
+                <th>Purchases</th>
+                <th>Redeemed</th>
+                <th>Last Visit</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="customersBody">
+              <tr>
+                <td colspan="7" style="text-align:center; color: var(--text-muted);">Loading...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="/js/admin.js"></script>
+</body>
+
+</html>
